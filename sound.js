@@ -1,9 +1,9 @@
 // 음악, 바탕 소리, 효과음. 모두 이 게임을 위해 직접 만든 소리이며 media/sound에 있다.
 // 파일로 바로 열어도 들리도록, 필요할 때 그 소리만 스크립트로 불러온다.
 var Sound=(function(){
- var ac,mus,amb,eff,vol={m:.6,e:.7,b:.7,all:1},data={},want={},M=null,A=null,mk=null,ak=null,runs=[],pos={},awake=false,quiet=false;
+ var ac,mus,amb,eff,vol={m:.6,e:.7},data={},want={},M=null,A=null,mk=null,ak=null,runs=[],pos={},awake=false,quiet=false;
  function init(){if(ac)return true;var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{ac=new C();mus=ac.createGain();amb=ac.createGain();eff=ac.createGain();[mus,amb,eff].forEach(function(g){g.connect(ac.destination)});level()}catch(e){ac=null;return false}return true}
- function level(){if(!ac)return;var t=ac.currentTime;mus.gain.setTargetAtTime(quiet?0:vol.all*vol.m*.85,t,.08);amb.gain.setTargetAtTime(quiet?0:vol.all*vol.b*1.1,t,.08);eff.gain.setTargetAtTime(quiet?0:vol.all*vol.e,t,.05)}
+ function level(){if(!ac)return;var t=ac.currentTime;mus.gain.setTargetAtTime(quiet?0:vol.m*.85,t,.08);amb.gain.setTargetAtTime(quiet?0:vol.e*1.1,t,.08);eff.gain.setTargetAtTime(quiet?0:vol.e,t,.05)}
  // 소리 하나를 불러와 풀고 f에 넘긴다. 실패하면 조용히 넘어간다
  function load(k,f){if(data[k])return f(data[k]);if(want[k]){want[k].push(f);return}want[k]=[f];var s=document.createElement('script');s.src='media/sound/'+k+'.js';s.onerror=function(){delete want[k];s.remove()};s.onload=function(){s.remove()};document.head.append(s)}
  function put(k,b,again){var q=want[k]||[],s=atob(b),u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);if(!ac){delete want[k];return}
@@ -22,7 +22,7 @@ var Sound=(function(){
  function wake(){if(!init())return;if(ac.state!=='running')ac.resume();if(!awake){awake=true;var m=mk,a=ak;mk=ak=null;music(m);bed(a)}}
  document.addEventListener('visibilitychange',function(){if(!ac||!awake)return;if(document.hidden)ac.suspend();else ac.resume()});
  ['pointerup','keydown'].forEach(function(e){document.addEventListener(e,wake,{capture:true})});
- return{put:put,wake:wake,scene:scene,cue:cue,fx:fx,none:function(){hush();cue.at='';music(null);bed(null)},volume:function(p){vol.m=p.mus;vol.e=p.vol;vol.b=p.amb;vol.all=p.all;quiet=p.mute;level()},
+ return{put:put,wake:wake,scene:scene,cue:cue,fx:fx,none:function(){hush();cue.at='';music(null);bed(null)},volume:function(p){vol.m=p.mus;vol.e=p.vol;quiet=p.mute;level()},
   react:function(k){fx(CUE.react[k])},state:function(){return{music:mk,bed:ak,on:!!M,awake:awake,ctx:ac&&ac.state}}}
 })();
 // 장면마다 [음악, 바탕 소리]. null은 일부러 비운 고요
