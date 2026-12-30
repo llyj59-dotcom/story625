@@ -220,7 +220,7 @@ input[type=number]{width:6rem}.big{font-family:var(--story);font-size:1.3rem;lin
 .fx.flip::before{content:"";position:absolute;left:-2.6rem;top:-2.4rem;width:5.2rem;height:6rem;background:var(--paper);transform-origin:50% 0;animation:flip 1.5s ease-in both;box-shadow:0 .4rem 1rem var(--veil)}@keyframes flip{0%{transform:perspective(20rem) none;opacity:1}55%{transform:perspective(20rem) rotateX(80deg)}100%{transform:perspective(20rem) rotateX(160deg) translateY(-1rem);opacity:0}}
 .fx.page .leaf{left:-7.5rem;top:-7.2rem;width:15rem;padding:1.6rem 1rem;text-align:center;font-style:normal;font-family:var(--hand,inherit);font-size:1.5rem;color:var(--ink,#241f2a);background:var(--paper);border-radius:.2rem;box-shadow:0 .8rem 2rem var(--veil);animation:leafup 3.5s var(--ease) both}@keyframes leafup{0%{transform:translateY(4rem) scale(.3) rotate(-8deg);opacity:0}16%{transform:rotate(-2deg);opacity:1}86%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(-1rem);opacity:0}}
 .fx.trace svg{position:absolute;width:11rem;left:-5.5rem;top:-4.2rem}.fx.trace path{fill:none;stroke:var(--lamp);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;animation:trace 1.7s ease-in-out both}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.calm .fx,.calm .hint{display:none}
+.calm .fx{display:none}
 .art{transform:translateX(calc(-50% + var(--px,0px))) scale(var(--zoom,1.03))}.roam .art{transform:translate(calc(-50% + var(--px,0px)),var(--py,0px)) scale(var(--zoom,1.4))}
 .prop{position:absolute}
 /* 누르고 싶을 때만 누르는 낱말 뜻 */
@@ -375,3 +375,12 @@ dialog:not(.held){border:2px solid var(--line)}
 .page a{color:inherit;text-underline-offset:.2em}
 .leafpage{width:min(100%,24rem);padding:1.3rem 1.4rem 1.5rem 2.6rem;position:relative;border:2px solid var(--line);border-radius:.2rem .7rem .7rem .2rem;background:repeating-linear-gradient(#fbf5e6 0 2.3rem,#dccfae 2.3rem calc(2.3rem + 1px));color:var(--hanji-ink);font-family:var(--story);line-height:2.3rem}
 .leafpage::before{content:"";position:absolute;left:1rem;top:.7rem;bottom:.8rem;border-left:3px dashed var(--thread)}.leafpage b{color:var(--thread)}.leafpage p{font-size:1.4rem;font-weight:700}.leafpage span{display:block}.kid span b{font-size:1.25em;margin-right:.3em}
+/* 읽는 동안 채워지는 단추 */
+.reading .btn.wait{position:relative;overflow:hidden;opacity:1;background:var(--night-soft);color:var(--snow);cursor:default}.reading .btn.wait::before{content:'';position:absolute;inset:0;background:var(--slate);transform:scaleX(0);transform-origin:left;animation:fillup var(--ms,4s) linear forwards;z-index:-1}.reading .btn.wait{isolation:isolate}@keyframes fillup{to{transform:scaleX(1)}}
+/* 전시를 열기 전에 남은 일, 만나는 방법 */
+.todo{list-style:none;margin:.4rem 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--rule);border-radius:.8rem;display:grid;gap:.5rem}.todo b{display:inline-block;min-width:3.4rem;text-align:center;padding:.05rem .6rem;margin-right:.3rem;border-radius:1rem;border:2px solid var(--stamp,currentColor);font-size:.95rem}.todo .ok{opacity:.72}.todo .ok b{border-style:dotted}
+.vetmark{display:inline-block;padding:.1rem .7rem;border-radius:1rem;background:var(--night-soft);color:var(--snow);font-size:.95rem}.whereis{display:block;text-align:center;color:var(--cream);font-size:.95rem}.sheet .whereis{color:inherit}.list.how{padding-left:1.4rem}
+.past{margin:1rem 0;padding-top:.6rem;border-top:1px solid var(--rule)}.past p{margin:.4rem 0}
+.hint{display:flex;align-items:center;gap:.6rem;padding:.6rem 1.3rem;font-size:1.1rem;font-weight:700}.hint svg{width:1.8rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}@media(max-width:44rem){.hint{white-space:normal;width:86%;font-size:1rem}}
+.dock.deskdock{background:var(--night-soft);border-color:var(--slate);padding-inline:max(1rem,calc(50% - 34rem));margin-top:1rem}
+.deskdock .row{flex-wrap:wrap}@media(max-width:44rem){.deskdock .btn{flex:1 1 auto;padding-inline:.6rem;font-size:.95rem}}
