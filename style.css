@@ -384,3 +384,12 @@ dialog:not(.held){border:2px solid var(--line)}
 .hint{display:flex;align-items:center;gap:.6rem;padding:.6rem 1.3rem;font-size:1.1rem;font-weight:700}.hint svg{width:1.8rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}@media(max-width:44rem){.hint{white-space:normal;width:86%;font-size:1rem}}
 .dock.deskdock{background:var(--night-soft);border-color:var(--slate);padding-inline:max(1rem,calc(50% - 34rem));margin-top:1rem}
 .deskdock .row{flex-wrap:wrap}@media(max-width:44rem){.deskdock .btn{flex:1 1 auto;padding-inline:.6rem;font-size:.95rem}}
+
+/* 7반 의견: 제목이 얼굴을 가리지 않게, 글 칸은 작게, 실마리는 오래 못 찾으면 이름을 보여 준다 */
+.place{inset:auto;top:4.4rem;left:1.2rem;right:auto;transform:none;translate:none;width:auto;max-width:60vw;text-align:left;align-items:flex-start;justify-items:start;place-items:start}
+.place b{font-size:1.5rem}.place span{font-size:1rem}
+@media(min-width:44.01rem){.say{padding-top:3.2rem}}
+@media(min-width:44.01rem) and (max-height:48rem){.say{padding-top:2.6rem;padding-bottom:.9rem}.say .line{font-size:1.32rem;line-height:1.6}.say .face{width:6.2rem;height:7rem}}
+.find.help .pin:not(.seen) .tag{opacity:1}.find.help .pin:not(.seen)::after{width:1.5rem;height:1.5rem}
+.find.help .rooms .btn.rest{box-shadow:0 0 0 3px var(--lamp)}
+body:has(.stage.find) .place{display:none}@media(max-width:44rem){.place{display:none}}
