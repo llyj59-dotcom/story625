@@ -393,3 +393,8 @@ dialog:not(.held){border:2px solid var(--line)}
 .find.help .pin:not(.seen) .tag{opacity:1}.find.help .pin:not(.seen)::after{width:1.5rem;height:1.5rem}
 .find.help .rooms .btn.rest{box-shadow:0 0 0 3px var(--lamp)}
 body:has(.stage.find) .place{display:none}@media(max-width:44rem){.place{display:none}}
+
+@media(min-width:44.01rem){body:has(.stage) .toast{left:auto;right:2.4rem;top:5rem;transform:translateY(-.6rem);max-width:22rem}body:has(.stage) .toast.on{transform:none}}
+.desk .deskhead .when{background:var(--night-soft);color:var(--cream)}
+.turn.faraway{border-color:var(--lamp);box-shadow:0 0 0 3px var(--lamp),0 0 1.4rem .3rem var(--lamp)}
+@media(min-width:44.01rem){.find .turn{top:15%}}

@@ -33,7 +33,7 @@ STORY.cels={walk_h:[6,254,340,0.577],walk_g:[6,255,340,0.490],walk_f:[6,216,300,
    4:{near:1,a:[[g(Object.assign({},hold,{after:10}))]]},
    5:{bg:'alley',a:[[{s:'look',f:[0,1],fps:4,x:[56,45],d:2.2,y:71,h:46},{s:'look',f:[1],d:.5,x:[45,45],y:71,h:46},{s:'look',f:[2],d:.35,x:[45,45],y:71,h:46},{s:'look',f:[3],d:9,x:[45,45],y:71,h:46}]]},
    6:{bg:'alley'}},
-  v3:{0:hike,1:hike,2:{bg:'road'},3:hike},v10:{0:hike},n13:{0:{bg:'title'},1:crowd},v9ri:{0:{bg:'title'},1:crowd,2:{bg:'title'}},n12sh:{0:{bg:'title'},1:crowd,2:{bg:'title'}},v9wa:{0:hike,1:{bg:'road'},2:hike},n12ke:{0:{bg:'road'},1:hike,2:{bg:'road'}}
+  v3:{0:hike,1:hike,2:{bg:'road'},3:hike},v10:{0:hike},n13:{0:{bg:'title'},1:crowd},v9ri:{0:{bg:'title'},1:crowd,2:{bg:'title'}},n12sh:{0:{bg:'title'},1:crowd,2:{bg:'title'}},v9wa:{0:hike,1:{bg:'road'},2:hike},n12ke:{0:{bg:'barn'},1:hike,2:{bg:'road'}}
  };
 })();
 // 말하는 사람의 얼굴 자리. 대사마다 화면이 그 사람을 향한다
