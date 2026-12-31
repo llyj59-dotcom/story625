@@ -106,6 +106,7 @@ qg1:{bg:'hill',choice:'hut',name:'부산의 첫 집',ask:'집을 짓는 날, 나
  ['tin','깡통을 펴서 지붕을 만든다','비가 새면 잘 수 없다.'],
  ['door','담요로 문을 만든다','찬 바람부터 막아야 한다.'],
  ['sign','판자에 문패를 쓴다','아버지가 지나갈지도 모른다.']]},
+hp3:{bg:'hill',alt:'부산의 언덕',hand:'hut'},
 g3ti:{if:{hut:'tin'},bg:'hill',when:'비가 온 다음 날',lines:[
  ['','돌로 깡통을 두드려 폈다. 하루 종일 두드렸더니 밤에도 귀에서 탕탕 소리가 났다.'],
  ['','지난밤에는 비가 왔다. 지붕이 북처럼 울렸다. 그런데 한 방울도 새지 않았다.'],
@@ -268,5 +269,5 @@ S.chapters.forEach(function(c){c.flow.forEach(function(f){if(NAME[f[1][0]])f[0]=
 var P=[{first:'rule',trade:'coat',alley:'sign',lost:'stay',yard:'read',gran:'bean'},{house:'note',doctor:'hand',truck:'walk'},{market:'line',speech:'road',count:'me',hut:'sign'},{post:'bridge',help:'carry',aunt:'ask',colom:'write',danny:'word'}];
 S.chapters.forEach(function(c,i){Object.assign(c.rest.picks,P[i]);
  // 흐름마다 걸리는 시간: 한 길의 글자 수와 할 일을 세어 어림한다(1분에 350자).
- c.flow.forEach(function(f){var s=0,seen={};f[1].forEach(function(k){var n=c.nodes[k],a=n.if&&Object.keys(n.if)[0];if(a&&seen[a])return;if(a)seen[a]=1;(n.lines||[]).forEach(function(l){s+=l[1].length/(l[2]?2:1)});if(n.choice)s+=150;if(n.reason)s+=500;if(n.explore)s+=(n.limit||[].concat(n.spots||[],(n.rooms||[]).reduce(function(a,r){return a.concat(r.spots)},[])).length)*110});f[2]=Math.max(1,Math.round(s/350))})});
+ c.flow.forEach(function(f){var s=0,seen={};f[1].forEach(function(k){var n=c.nodes[k],a=n.if&&Object.keys(n.if)[0];if(a&&seen[a])return;if(a)seen[a]=1;(n.lines||[]).forEach(function(l){s+=l[1].length/(l[2]?2:1)});if(n.choice)s+=150;if(n.reason)s+=250;if(n.hand)s+=250;if(n.explore)s+=(n.limit||[].concat(n.spots||[],(n.rooms||[]).reduce(function(a,r){return a.concat(r.spots)},[])).length)*110});f[2]=Math.max(1,Math.round(s/350))})});
 })();
